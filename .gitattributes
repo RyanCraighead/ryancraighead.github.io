@@ -1,0 +1,3 @@
+games/**/*.js linguist-generated=true -whitespace
+games/**/*.css linguist-generated=true -whitespace
+games/**/*.wasm binary linguist-generated=true

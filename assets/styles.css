@@ -289,6 +289,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .button-dark { background: var(--ink); color: var(--paper); }
 .button-dark:hover, .button-dark:focus-visible { background: var(--pink); color: var(--ink); transform: translateY(-2px); }
+.button-light { background: var(--paper); color: var(--ink); }
+.button-light:hover, .button-light:focus-visible { background: var(--pink); color: var(--ink); transform: translateY(-2px); }
 
 .text-link, .line-link {
     font-size: .83rem;
@@ -502,6 +504,312 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .work-footer p { margin: 0; font-family: var(--serif); font-style: italic; }
 
+.arcade-section {
+    width: min(100%, var(--max));
+    margin: 0 auto;
+    padding: clamp(90px, 11vw, 160px) var(--gutter) clamp(100px, 12vw, 180px);
+    border-top: 1px solid var(--rule);
+}
+
+.arcade-feature {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(260px, .42fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 74px);
+    align-items: center;
+    padding: clamp(28px, 4vw, 58px);
+    border: 2px solid var(--ink);
+}
+
+.arcade-feature-primary {
+    margin: 0 12px clamp(62px, 7vw, 100px) 0;
+    background: var(--paper-bright);
+    box-shadow: 12px 12px 0 var(--pink);
+}
+
+.arcade-feature-secondary {
+    margin-left: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: -12px 12px 0 var(--pink);
+}
+
+.arcade-index {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: clamp(44px, 6vw, 80px);
+    font-size: .68rem;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.arcade-index span:first-child {
+    min-width: 36px;
+    min-height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    background: var(--pink);
+    color: var(--ink);
+}
+
+.arcade-eyebrow {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: .69rem;
+    font-weight: 900;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+
+.arcade-feature-secondary .arcade-eyebrow { color: #bcb8ae; }
+
+.arcade-copy h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(3.4rem, 6vw, 6.4rem);
+    line-height: .78;
+    letter-spacing: -.075em;
+    text-transform: uppercase;
+}
+
+.arcade-copy h3 span {
+    display: block;
+    color: var(--pink);
+    font-family: var(--serif);
+    font-size: .64em;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -.04em;
+    text-transform: none;
+}
+
+.arcade-feature-secondary .arcade-copy h3 {
+    font-size: clamp(3.1rem, 4vw, 4.4rem);
+}
+
+.arcade-summary {
+    max-width: 510px;
+    margin: 26px 0 0;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: clamp(1.08rem, 1.7vw, 1.42rem);
+    line-height: 1.25;
+}
+
+.arcade-feature-secondary .arcade-summary { color: #c6c1b7; }
+
+.arcade-notes {
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+}
+
+.arcade-notes li {
+    position: relative;
+    padding: 11px 0 11px 20px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+.arcade-notes li::before {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    left: 1px;
+    top: 17px;
+    background: var(--pink);
+}
+
+.arcade-links {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.arcade-links .button { width: 100%; }
+
+.arcade-player {
+    min-width: 0;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    background: #090909;
+    color: #f7f3e8;
+    box-shadow: 8px 8px 0 rgba(18, 18, 16, .2);
+}
+
+.arcade-feature-secondary .arcade-player {
+    border-color: var(--paper);
+    box-shadow: 8px 8px 0 rgba(240, 100, 188, .45);
+}
+
+.arcade-player-bar,
+.arcade-player-footer {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 14px;
+    font-size: .63rem;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.arcade-player-bar { border-bottom: 1px solid #393936; }
+.arcade-player-footer { border-top: 1px solid #393936; }
+
+.arcade-player-bar > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.arcade-player-bar i { width: 8px; height: 8px; display: block; border-radius: 50%; background: var(--pink); }
+.arcade-player-status { color: #bcb8ae; }
+.arcade-player.is-playing .arcade-player-status { color: var(--paper); }
+
+.arcade-viewport {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    min-height: 430px;
+    overflow: hidden;
+    background: #111;
+}
+
+.arcade-poster,
+.arcade-viewport iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.arcade-poster {
+    object-fit: cover;
+    filter: saturate(.7) contrast(1.06) brightness(.63);
+    transform: scale(1.01);
+}
+
+.arcade-feature-primary .arcade-poster { object-position: 58% center; }
+.arcade-feature-secondary .arcade-poster { object-position: center; }
+
+.arcade-viewport::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(240,100,188,.18), transparent 45%, rgba(0,0,0,.22));
+}
+
+.arcade-launch-panel {
+    display: none;
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background: rgba(0, 0, 0, .18);
+}
+
+.js .arcade-launch-panel { display: flex; }
+
+.arcade-launch-panel p {
+    margin: 0 0 12px;
+    font-size: .65rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.arcade-launch-panel p span { color: var(--pink); }
+
+.arcade-launch {
+    min-height: 60px;
+    max-width: 430px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 0 20px;
+    border: 2px solid var(--paper);
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    font-size: clamp(.78rem, 1.3vw, 1rem);
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.arcade-launch:hover,
+.arcade-launch:focus-visible { background: var(--pink); color: var(--ink); transform: translateY(-2px); }
+
+.arcade-launch:disabled {
+    opacity: .72;
+    cursor: wait;
+    transform: none;
+}
+
+.arcade-launch-panel small {
+    margin-top: 13px;
+    color: #d1cdc2;
+    font-size: .67rem;
+}
+
+.arcade-player.is-playing .arcade-poster,
+.arcade-player.is-playing .arcade-launch-panel,
+.arcade-player.is-playing .arcade-viewport::after { display: none; }
+
+.arcade-player-footer button {
+    min-height: 42px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.arcade-player-footer button:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+.arcade-noscript { margin-top: 28px; color: var(--muted); }
+
+.arcade-player:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    box-shadow: none;
+}
+
+.arcade-player:fullscreen .arcade-viewport {
+    min-height: 0;
+    height: auto;
+    flex: 1;
+    aspect-ratio: auto;
+}
+
 .approach-section {
     padding: clamp(90px, 12vw, 170px) var(--gutter) 0;
     background: var(--ink);
@@ -679,6 +987,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .project-main { grid-template-columns: 1fr; gap: 16px; }
     .project-featured .project-main strong { font-size: clamp(3rem, 6vw, 5rem); }
     .principle-list li div { grid-template-columns: 1fr; gap: 14px; }
+    .arcade-feature { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
@@ -707,6 +1016,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
         opacity: 0;
         visibility: hidden;
         transform: translateY(-12px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
         transition: opacity 220ms var(--ease), visibility 220ms, transform 220ms var(--ease);
     }
 
@@ -787,6 +1098,35 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .project-row:hover, .project-row:focus-visible { padding-inline: 9px; }
     .project-row::before { inset-inline: calc(-1 * var(--gutter)); }
     .work-footer { align-items: flex-start; flex-direction: column; }
+
+    .arcade-section { padding-top: 92px; padding-bottom: 112px; }
+    .arcade-feature {
+        grid-template-columns: 1fr;
+        gap: 46px;
+        padding: 22px;
+    }
+    .arcade-feature-primary { margin-right: 8px; box-shadow: 8px 8px 0 var(--pink); }
+    .arcade-feature-secondary { margin-left: 8px; box-shadow: -8px 8px 0 var(--pink); }
+    .arcade-index { margin-bottom: 42px; }
+    .arcade-copy h3 { font-size: clamp(3.55rem, 17vw, 5.7rem); }
+    .arcade-summary { font-size: 1.15rem; }
+    .arcade-links { align-items: stretch; }
+    .arcade-links .line-link { align-self: flex-start; }
+    .arcade-viewport { height: clamp(540px, 76svh, 720px); min-height: 0; aspect-ratio: auto; }
+    .arcade-player-bar,
+    .arcade-player-footer { padding-inline: 10px; font-size: .56rem; }
+    .arcade-player-status {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    .arcade-launch { width: 100%; }
 
     .approach-section { padding-top: 92px; }
     .principle-list li { grid-template-columns: 42px 1fr; gap: 12px; }

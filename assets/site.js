@@ -85,6 +85,92 @@
         });
     }
 
+    const arcadePlayers = [...document.querySelectorAll("[data-arcade-player]")];
+
+    arcadePlayers.forEach((player) => {
+        const launchButton = player.querySelector("[data-game-launch]");
+        const fullscreenButton = player.querySelector("[data-game-fullscreen]");
+        const frame = player.querySelector("[data-game-frame]");
+        const status = player.querySelector("[data-player-status]");
+
+        if (!launchButton || !fullscreenButton || !frame || !status) return;
+
+        let readyTimer;
+
+        const setStatus = (message) => {
+            status.textContent = message;
+        };
+
+        const markReady = () => {
+            if (!player.classList.contains("is-loading")) return;
+            window.clearTimeout(readyTimer);
+            player.classList.remove("is-loading");
+            player.classList.add("is-playing");
+            fullscreenButton.disabled = !document.fullscreenEnabled;
+            setStatus("Live / playing here");
+            frame.focus();
+        };
+
+        const markFailed = () => {
+            window.clearTimeout(readyTimer);
+            player.classList.remove("is-loading");
+            frame.hidden = true;
+            frame.src = "about:blank";
+            launchButton.disabled = false;
+            setStatus("Couldn’t load — try Reddit");
+        };
+
+        window.addEventListener("message", (event) => {
+            if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+            if (event.data?.type !== "portfolio-game-ready") return;
+            markReady();
+        });
+
+        frame.addEventListener("load", () => {
+            if (player.classList.contains("is-loading")) setStatus("Starting browser build…");
+        });
+
+        frame.addEventListener("error", markFailed);
+
+        launchButton.addEventListener("click", () => {
+            if (player.classList.contains("is-playing") || player.classList.contains("is-loading")) return;
+            player.classList.add("is-loading");
+            launchButton.disabled = true;
+            frame.hidden = false;
+            setStatus("Loading browser build…");
+            frame.src = frame.dataset.src;
+            readyTimer = window.setTimeout(markFailed, 20000);
+        });
+
+        fullscreenButton.setAttribute("aria-pressed", "false");
+        fullscreenButton.addEventListener("click", async () => {
+            if (!document.fullscreenEnabled) {
+                setStatus("Fullscreen isn’t available here");
+                return;
+            }
+
+            try {
+                if (document.fullscreenElement === player) {
+                    await document.exitFullscreen();
+                } else {
+                    await player.requestFullscreen();
+                }
+            } catch (error) {
+                setStatus("Fullscreen was blocked by the browser");
+            }
+        });
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+        arcadePlayers.forEach((player) => {
+            const button = player.querySelector("[data-game-fullscreen]");
+            if (!button) return;
+            const isFullscreen = document.fullscreenElement === player;
+            button.setAttribute("aria-pressed", String(isFullscreen));
+            button.firstChild.textContent = isFullscreen ? "Exit fullscreen " : "Enter fullscreen ";
+        });
+    });
+
     document.getElementById("year").textContent = String(new Date().getFullYear());
     document.documentElement.classList.add("js");
 }());
