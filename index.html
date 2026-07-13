@@ -1,946 +1,227 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ryan Craighead | Software Builder</title>
-    <meta name="description" content="I build practical software across web apps, automation, agent tooling, desktop utilities, and game mod workflows.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ryan Craighead — Software Builder</title>
+    <meta name="description" content="Ryan Craighead builds practical software for the gaps between tools: agent infrastructure, Windows utilities, automation, and game tooling.">
     <meta name="author" content="Ryan Craighead">
-    <meta name="theme-color" content="#111310">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23111310'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2367d6a3' font-family='Arial,sans-serif' font-size='22' font-weight='700'%3ERC%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f2efe6">
+    <link rel="canonical" href="https://ryancraighead.github.io/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23121210'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f064bc' font-family='Arial,sans-serif' font-size='22' font-weight='900'%3ERC%3C/text%3E%3C/svg%3E">
 
-    <meta property="og:title" content="Ryan Craighead | Software Builder">
-    <meta property="og:description" content="Web apps, automation, agent tooling, desktop utilities, and game mod workflows.">
+    <meta property="og:title" content="Ryan Craighead — Software Builder">
+    <meta property="og:description" content="Practical software for the gaps between tools.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ryancraighead.github.io/">
-    <meta property="og:image" content="https://github.com/RyanCraighead.png?size=640">
-
-    <style>
-        :root {
-            color-scheme: dark;
-            --bg: #111310;
-            --bg-2: #171a16;
-            --bg-3: #20241f;
-            --ink: #f2ecdf;
-            --muted: #bab1a2;
-            --subtle: #81796e;
-            --line: rgba(242, 236, 223, 0.14);
-            --line-strong: rgba(242, 236, 223, 0.24);
-            --accent: #67d6a3;
-            --accent-2: #f3b266;
-            --danger: #ff7a70;
-            --max: 1160px;
-            --header: 72px;
-            --radius: 8px;
-            --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            min-width: 320px;
-            background:
-                linear-gradient(90deg, rgba(242, 236, 223, 0.035) 1px, transparent 1px),
-                linear-gradient(180deg, rgba(242, 236, 223, 0.025) 1px, transparent 1px),
-                var(--bg);
-            background-size: 48px 48px;
-            color: var(--ink);
-            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            line-height: 1.5;
-            text-rendering: optimizeLegibility;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            background:
-                linear-gradient(115deg, rgba(17, 19, 16, 0.22), rgba(17, 19, 16, 0.86) 52%, rgba(17, 19, 16, 0.96)),
-                url("https://github.com/RyanCraighead.png?size=1200") right 7% top 12% / min(54vw, 720px) auto no-repeat;
-            filter: saturate(0.92) contrast(1.02);
-            opacity: 0.54;
-        }
-
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background:
-                linear-gradient(180deg, transparent 0, rgba(17, 19, 16, 0.76) 68%, var(--bg) 100%),
-                linear-gradient(90deg, rgba(17, 19, 16, 0.14), rgba(17, 19, 16, 0.78));
-        }
-
-        a {
-            color: inherit;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        .site-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 20;
-            height: var(--header);
-            border-bottom: 1px solid var(--line);
-            background: rgba(17, 19, 16, 0.78);
-            backdrop-filter: blur(18px);
-        }
-
-        .nav {
-            width: min(100% - 32px, var(--max));
-            height: 100%;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--ink);
-            text-decoration: none;
-            font-weight: 750;
-        }
-
-        .brand-mark {
-            width: 34px;
-            height: 34px;
-            display: grid;
-            place-items: center;
-            border: 1px solid var(--line-strong);
-            border-radius: 50%;
-            background: #151813;
-            color: var(--accent);
-            font-size: 0.82rem;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-links a {
-            padding: 10px 12px;
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 0.92rem;
-            transition: color 180ms var(--ease), background 180ms var(--ease);
-        }
-
-        .nav-links a:hover,
-        .nav-links a:focus-visible {
-            color: var(--ink);
-            background: rgba(242, 236, 223, 0.07);
-            outline: none;
-        }
-
-        .menu-button {
-            display: none;
-            width: 42px;
-            height: 42px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: transparent;
-            color: var(--ink);
-            cursor: pointer;
-        }
-
-        .menu-button span {
-            display: block;
-            width: 18px;
-            height: 2px;
-            margin: 4px auto;
-            background: currentColor;
-        }
-
-        main {
-            overflow: hidden;
-        }
-
-        .section {
-            width: min(100% - 32px, var(--max));
-            margin: 0 auto;
-            padding: 96px 0;
-        }
-
-        .hero {
-            width: min(100% - 32px, var(--max));
-            min-height: 84svh;
-            margin: 0 auto;
-            padding: calc(var(--header) + 52px) 0 56px;
-            display: grid;
-            align-items: center;
-            position: relative;
-        }
-
-        .hero-copy {
-            max-width: 760px;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin: 0 0 20px;
-            color: var(--accent);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.84rem;
-            text-transform: uppercase;
-        }
-
-        .eyebrow::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 18px rgba(103, 214, 163, 0.8);
-        }
-
-        h1,
-        h2,
-        h3,
-        p {
-            margin-top: 0;
-        }
-
-        h1 {
-            max-width: 880px;
-            margin-bottom: 20px;
-            font-size: clamp(3.1rem, 6.4vw, 6.45rem);
-            line-height: 0.94;
-            letter-spacing: 0;
-        }
-
-        .hero-lede {
-            max-width: 650px;
-            margin-bottom: 32px;
-            color: var(--muted);
-            font-size: clamp(1.05rem, 2vw, 1.35rem);
-        }
-
-        .hero-actions,
-        .contact-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .button {
-            min-height: 46px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 0 17px;
-            border: 1px solid var(--line-strong);
-            border-radius: var(--radius);
-            color: var(--ink);
-            text-decoration: none;
-            font-weight: 700;
-            transition: transform 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
-        }
-
-        .button.primary {
-            border-color: rgba(103, 214, 163, 0.7);
-            background: var(--accent);
-            color: #07110d;
-        }
-
-        .button:hover,
-        .button:focus-visible {
-            transform: translateY(-2px);
-            border-color: rgba(242, 236, 223, 0.45);
-            background: rgba(242, 236, 223, 0.08);
-            outline: none;
-        }
-
-        .button.primary:hover,
-        .button.primary:focus-visible {
-            background: #7be5b4;
-        }
-
-        .hero-strip {
-            width: 100%;
-            margin-top: 38px;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: rgba(17, 19, 16, 0.58);
-            backdrop-filter: blur(14px);
-        }
-
-        .signal {
-            padding: 18px;
-            border-right: 1px solid var(--line);
-        }
-
-        .signal:last-child {
-            border-right: 0;
-        }
-
-        .signal strong {
-            display: block;
-            color: var(--ink);
-            font-size: 0.98rem;
-        }
-
-        .signal span {
-            color: var(--subtle);
-            font-size: 0.9rem;
-        }
-
-        .section-kicker {
-            margin-bottom: 12px;
-            color: var(--accent-2);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-        }
-
-        .section-heading {
-            max-width: 740px;
-            margin-bottom: 22px;
-            font-size: clamp(2.1rem, 5vw, 4.2rem);
-            line-height: 0.98;
-            letter-spacing: 0;
-        }
-
-        .section-lede {
-            max-width: 700px;
-            margin-bottom: 46px;
-            color: var(--muted);
-            font-size: 1.08rem;
-        }
-
-        .focus-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            border-top: 1px solid var(--line);
-            border-left: 1px solid var(--line);
-        }
-
-        .focus-item {
-            min-height: 250px;
-            padding: 24px;
-            border-right: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-            background: rgba(23, 26, 22, 0.72);
-            transition: background 180ms var(--ease), transform 180ms var(--ease);
-        }
-
-        .focus-item:hover {
-            background: rgba(32, 36, 31, 0.92);
-            transform: translateY(-3px);
-        }
-
-        .focus-item .number {
-            display: block;
-            margin-bottom: 56px;
-            color: var(--accent);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.85rem;
-        }
-
-        .focus-item h3 {
-            margin-bottom: 12px;
-            font-size: 1.18rem;
-        }
-
-        .focus-item p {
-            margin-bottom: 0;
-            color: var(--muted);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .project-card {
-            min-height: 286px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 22px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background:
-                linear-gradient(180deg, rgba(242, 236, 223, 0.055), rgba(242, 236, 223, 0.02)),
-                rgba(20, 23, 19, 0.82);
-            text-decoration: none;
-            transition: transform 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
-        }
-
-        .project-card:hover,
-        .project-card:focus-visible {
-            transform: translateY(-4px);
-            border-color: rgba(103, 214, 163, 0.46);
-            background:
-                linear-gradient(180deg, rgba(103, 214, 163, 0.1), rgba(242, 236, 223, 0.025)),
-                rgba(20, 23, 19, 0.88);
-            outline: none;
-        }
-
-        .project-top {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 42px;
-        }
-
-        .project-type {
-            color: var(--accent);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-        }
-
-        .project-arrow {
-            color: var(--subtle);
-            font-size: 1.2rem;
-        }
-
-        .project-card h3 {
-            margin-bottom: 12px;
-            font-size: 1.24rem;
-        }
-
-        .project-card p {
-            color: var(--muted);
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-top: 24px;
-        }
-
-        .tag {
-            padding: 5px 8px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            color: var(--muted);
-            font-size: 0.78rem;
-        }
-
-        .profile-band {
-            width: 100%;
-            margin: 20px 0;
-            padding: 72px 0;
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-            background:
-                linear-gradient(90deg, rgba(17, 19, 16, 0.78), rgba(17, 19, 16, 0.38)),
-                url("https://github.com/RyanCraighead.png?size=900") right 14% center / auto 120% no-repeat,
-                var(--bg-2);
-        }
-
-        .profile-inner {
-            width: min(100% - 32px, var(--max));
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.55fr);
-            gap: 42px;
-            align-items: center;
-        }
-
-        .profile-copy {
-            max-width: 640px;
-        }
-
-        .profile-copy p {
-            color: var(--muted);
-            font-size: 1.08rem;
-        }
-
-        .profile-panel {
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: rgba(17, 19, 16, 0.72);
-            backdrop-filter: blur(16px);
-        }
-
-        .profile-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 18px;
-            padding: 16px 18px;
-            border-bottom: 1px solid var(--line);
-            color: var(--muted);
-        }
-
-        .profile-row:last-child {
-            border-bottom: 0;
-        }
-
-        .profile-row strong {
-            color: var(--ink);
-            text-align: right;
-        }
-
-        .contact {
-            padding-bottom: 110px;
-        }
-
-        .contact-box {
-            display: grid;
-            grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.45fr);
-            gap: 32px;
-            align-items: end;
-            padding: 34px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: rgba(23, 26, 22, 0.74);
-        }
-
-        .contact-box p {
-            margin-bottom: 0;
-            color: var(--muted);
-            font-size: 1.08rem;
-        }
-
-        .footer {
-            border-top: 1px solid var(--line);
-            padding: 28px 0;
-            color: var(--subtle);
-        }
-
-        .footer-inner {
-            width: min(100% - 32px, var(--max));
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            font-size: 0.92rem;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 520ms var(--ease), transform 520ms var(--ease);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 30;
-            height: 3px;
-            width: 0;
-            background: linear-gradient(90deg, var(--accent), var(--accent-2));
-        }
-
-        @media (max-width: 960px) {
-            .focus-grid,
-            .projects-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .profile-inner,
-            .contact-box {
-                grid-template-columns: 1fr;
-            }
-
-            .profile-band {
-                background:
-                    linear-gradient(180deg, rgba(17, 19, 16, 0.7), rgba(17, 19, 16, 0.94)),
-                    url("https://github.com/RyanCraighead.png?size=900") right -90px center / auto 100% no-repeat,
-                    var(--bg-2);
-            }
-        }
-
-        @media (max-width: 700px) {
-            :root {
-                --header: 64px;
-            }
-
-            body::before {
-                background:
-                    linear-gradient(180deg, rgba(17, 19, 16, 0.22), rgba(17, 19, 16, 0.94) 58%, var(--bg)),
-                    url("https://github.com/RyanCraighead.png?size=900") center top 64px / 86vw auto no-repeat;
-                opacity: 0.34;
-            }
-
-            .nav {
-                width: min(100% - 24px, var(--max));
-            }
-
-            .brand span:last-child {
-                display: none;
-            }
-
-            .menu-button {
-                display: block;
-            }
-
-            .nav-links {
-                position: absolute;
-                top: var(--header);
-                left: 12px;
-                right: 12px;
-                display: none;
-                padding: 10px;
-                border: 1px solid var(--line);
-                border-radius: var(--radius);
-                background: rgba(17, 19, 16, 0.96);
-                box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
-            }
-
-            .nav-links.open {
-                display: grid;
-            }
-
-            .nav-links a {
-                padding: 13px;
-            }
-
-            .section,
-            .hero,
-            .profile-inner,
-            .footer-inner {
-                width: min(100% - 24px, var(--max));
-            }
-
-            .hero {
-                min-height: auto;
-                padding-top: calc(var(--header) + 168px);
-                padding-bottom: 56px;
-            }
-
-            .hero-strip,
-            .focus-grid,
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .signal {
-                border-right: 0;
-                border-bottom: 1px solid var(--line);
-            }
-
-            .signal:last-child {
-                border-bottom: 0;
-            }
-
-            .section {
-                padding: 72px 0;
-            }
-
-            .focus-item {
-                min-height: 210px;
-            }
-
-            .project-card {
-                min-height: 250px;
-            }
-
-            .contact-box {
-                padding: 22px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.001ms !important;
-                transition-duration: 0.001ms !important;
-            }
-
-            .button:hover,
-            .project-card:hover,
-            .focus-item:hover {
-                transform: none;
-            }
-        }
-    </style>
+    <meta property="og:image" content="https://ryancraighead.github.io/assets/puffin.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Ryan Craighead",
+            "url": "https://ryancraighead.github.io/",
+            "sameAs": ["https://github.com/RyanCraighead"],
+            "jobTitle": "Software Builder",
+            "knowsAbout": ["Agent tooling", "Automation", "Windows utilities", "Game tooling", "Web development"]
+        }
+    </script>
+
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-    <div class="progress" id="progress"></div>
+    <a class="skip-link" href="#main">Skip to the work</a>
 
-    <header class="site-header">
-        <nav class="nav" aria-label="Primary navigation">
-            <a class="brand" href="#home" aria-label="Ryan Craighead home">
-                <span class="brand-mark">RC</span>
-                <span>Ryan Craighead</span>
-            </a>
-            <button class="menu-button" id="menuButton" type="button" aria-label="Toggle navigation" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <div class="nav-links" id="navLinks">
-                <a href="#work">Work</a>
-                <a href="#projects">Projects</a>
-                <a href="#profile">Profile</a>
-                <a href="#contact">Contact</a>
-            </div>
+    <header class="site-header" id="siteHeader">
+        <a class="brand" href="#home" aria-label="Ryan Craighead, home">
+            <span class="brand-mark">RC</span>
+            <span class="brand-name">Ryan Craighead</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+            <span class="menu-label">Menu</span>
+            <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
+
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+            <a href="#work">Work</a>
+            <a href="#approach">Approach</a>
+            <a href="#about">About</a>
+            <a class="nav-out" href="https://github.com/RyanCraighead" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
 
-    <main id="home">
-        <section class="hero" aria-label="Introduction">
-            <div class="hero-copy reveal">
-                <p class="eyebrow">Toronto based software builder</p>
-                <h1>Practical tools for agents, games, automation, and the web.</h1>
-                <p class="hero-lede">
-                    I build focused software that solves real workflow problems: MCP servers, developer tools,
-                    desktop utilities, modding helpers, and fast web interfaces.
+    <main id="main">
+        <section class="hero" id="home" aria-labelledby="heroTitle">
+            <div class="hero-grain" aria-hidden="true"></div>
+            <div class="hero-inner">
+                <p class="hero-status reveal">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Toronto · Making useful things
                 </p>
-                <div class="hero-actions">
-                    <a class="button primary" href="#projects">View selected work</a>
-                    <a class="button" href="https://github.com/RyanCraighead" target="_blank" rel="noopener">Open GitHub</a>
-                </div>
-            </div>
 
-            <div class="hero-strip reveal" aria-label="Work highlights">
-                <div class="signal">
-                    <strong>Agent tooling</strong>
-                    <span>MCP servers, app protocols, automation</span>
+                <div class="hero-heading reveal">
+                    <p class="hero-role">Software builder / 2026</p>
+                    <h1 id="heroTitle"><span>Ryan</span><span>Craighead</span></h1>
                 </div>
-                <div class="signal">
-                    <strong>Desktop utilities</strong>
-                    <span>Save editors, patchers, local workflows</span>
-                </div>
-                <div class="signal">
-                    <strong>Web systems</strong>
-                    <span>TypeScript apps, interfaces, prototypes</span>
-                </div>
-            </div>
-        </section>
 
-        <section class="section" id="work">
-            <p class="section-kicker reveal">Focus</p>
-            <h2 class="section-heading reveal">I build small, direct software with a clear job.</h2>
-            <p class="section-lede reveal">
-                I usually build things because I need them: an MCP server, a patcher, a save editor,
-                a docs tool, or a web interface that makes a workflow less annoying.
-            </p>
-            <div class="focus-grid">
-                <article class="focus-item reveal">
-                    <span class="number">01</span>
-                    <h3>Agent infrastructure</h3>
-                    <p>Connectors, protocols, and helpers that let AI tools work with local systems and user-facing apps.</p>
-                </article>
-                <article class="focus-item reveal">
-                    <span class="number">02</span>
-                    <h3>Game tooling</h3>
-                    <p>Patchers, save editors, and modding utilities for practical local game workflows.</p>
-                </article>
-                <article class="focus-item reveal">
-                    <span class="number">03</span>
-                    <h3>Web products</h3>
-                    <p>Fast TypeScript interfaces, prototypes, and publishing surfaces with clean interaction patterns.</p>
-                </article>
-                <article class="focus-item reveal">
-                    <span class="number">04</span>
-                    <h3>Automation</h3>
-                    <p>Scripts and small services that reduce friction between desktop tools, browsers, and APIs.</p>
-                </article>
+                <div class="hero-copy reveal">
+                    <p class="hero-thesis">I make software for the gaps between tools.</p>
+                    <p class="hero-lede">Agent infrastructure, Windows utilities, automations, and game tooling—built to make awkward workflows direct and repeatable.</p>
+                    <div class="hero-actions">
+                        <a class="button button-dark" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+                        <a class="text-link" href="https://github.com/RyanCraighead" target="_blank" rel="noopener">@RyanCraighead <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+
+                <figure class="hero-art reveal" id="heroArt">
+                    <div class="art-frame">
+                        <img src="assets/puffin.png" width="460" height="460" alt="Illustrated puffin, Ryan Craighead's GitHub profile artwork">
+                    </div>
+                    <figcaption>
+                        <span>Profile mark</span>
+                        <span>Make / test / repeat</span>
+                    </figcaption>
+                </figure>
+
+                <p class="hero-index" aria-hidden="true">01—04 / SELECTED BUILDS</p>
             </div>
         </section>
 
-        <section class="section" id="projects">
-            <p class="section-kicker reveal">Selected public work</p>
-            <h2 class="section-heading reveal">The projects I want people to see first.</h2>
-            <p class="section-lede reveal">
-                I keep this list short on purpose. These are the public repos I’m comfortable sending people to right now.
-            </p>
-            <div class="projects-grid">
-                <a class="project-card reveal" href="https://github.com/RyanCraighead/ntfy-mcp-server" target="_blank" rel="noopener">
-                    <div>
-                        <div class="project-top">
-                            <span class="project-type">Python / MCP</span>
-                            <span class="project-arrow" aria-hidden="true">-></span>
-                        </div>
-                        <h3>ntfy-mcp-server</h3>
-                        <p>Tiny stdio MCP server for sending phone notifications through ntfy.</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">MCP</span>
-                        <span class="tag">Notifications</span>
-                        <span class="tag">Automation</span>
-                    </div>
-                </a>
-
-                <a class="project-card reveal" href="https://github.com/RyanCraighead/aap" target="_blank" rel="noopener">
-                    <div>
-                        <div class="project-top">
-                            <span class="project-type">Python / Protocol</span>
-                            <span class="project-arrow" aria-hidden="true">-></span>
-                        </div>
-                        <h3>AAP</h3>
-                        <p>Agentic App Protocol, a communication standard for software that behaves as an agent.</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">Agents</span>
-                        <span class="tag">Protocol</span>
-                        <span class="tag">Apps</span>
-                    </div>
-                </a>
-
-                <a class="project-card reveal" href="https://github.com/RyanCraighead/sol-cesto-local-patcher" target="_blank" rel="noopener">
-                    <div>
-                        <div class="project-top">
-                            <span class="project-type">C# / Patcher</span>
-                            <span class="project-arrow" aria-hidden="true">-></span>
-                        </div>
-                        <h3>Sol Cesto Local Patcher</h3>
-                        <p>Local patching utility for Sol Cesto v100.2 workflows.</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">Modding</span>
-                        <span class="tag">Patch tools</span>
-                        <span class="tag">Local</span>
-                    </div>
-                </a>
-
-                <a class="project-card reveal" href="https://github.com/RyanCraighead/wiki-js-mcp-ryan" target="_blank" rel="noopener">
-                    <div>
-                        <div class="project-top">
-                            <span class="project-type">Python / MCP</span>
-                            <span class="project-arrow" aria-hidden="true">-></span>
-                        </div>
-                        <h3>Wiki.js MCP Server</h3>
-                        <p>Model Context Protocol server for Wiki.js with hierarchical documentation and Docker setup.</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">MCP</span>
-                        <span class="tag">Wiki.js</span>
-                        <span class="tag">Docs</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <section class="profile-band" id="profile" aria-label="Profile summary">
-            <div class="profile-inner">
-                <div class="profile-copy reveal">
-                    <p class="section-kicker">Profile</p>
-                    <h2 class="section-heading">I keep the useful public work easy to find.</h2>
-                    <p>
-                        Most of what I’m willing to show publicly lives on GitHub. This page is just the cleaner
-                        front door for the repos I want people to notice first.
-                    </p>
-                </div>
-                <div class="profile-panel reveal">
-                    <div class="profile-row">
-                        <span>Location</span>
-                        <strong>Toronto, CA</strong>
-                    </div>
-                    <div class="profile-row">
-                        <span>GitHub</span>
-                        <strong>@RyanCraighead</strong>
-                    </div>
-                    <div class="profile-row">
-                        <span>Primary lanes</span>
-                        <strong>Agents, web, tools</strong>
-                    </div>
-                    <div class="profile-row">
-                        <span>Public hub</span>
-                        <strong>github.com/RyanCraighead</strong>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section contact" id="contact">
-            <div class="contact-box reveal">
+        <section class="work-section" id="work" aria-labelledby="workTitle">
+            <div class="section-intro reveal">
+                <p class="section-label"><span>01</span> Build index</p>
                 <div>
-                    <p class="section-kicker">Contact</p>
-                    <h2 class="section-heading">Start with the projects.</h2>
-                    <p>
-                        If you want to see what I’m working on, start with GitHub. I’d rather point you to the code
-                        than fill this page with dead links.
-                    </p>
+                    <h2 id="workTitle">Useful software,<br><em>rough edges filed down.</em></h2>
+                    <p>Four public projects that show how I work: find the missing layer, make it dependable, and keep the path through it clear.</p>
                 </div>
-                <div class="contact-actions">
-                    <a class="button primary" href="https://github.com/RyanCraighead" target="_blank" rel="noopener">View GitHub profile</a>
-                    <a class="button" href="https://github.com/RyanCraighead?tab=repositories" target="_blank" rel="noopener">Browse repositories</a>
+            </div>
+
+            <div class="project-list">
+                <a class="project-row project-featured reveal" href="https://github.com/RyanCraighead/codex-all-chats-shim" target="_blank" rel="noopener" aria-label="View Codex All Chats Shim on GitHub">
+                    <span class="project-number">01</span>
+                    <span class="project-meta">Interoperability<br>JavaScript + PowerShell</span>
+                    <span class="project-main">
+                        <span class="project-flag">Flagship / 2026</span>
+                        <strong>Codex All<br>Chats Shim</strong>
+                        <span class="project-description">A fail-closed local WebSocket proxy that restores the complete task catalog in the installed Codex desktop app—without modifying signed files.</span>
+                    </span>
+                    <span class="project-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a class="project-row reveal" href="https://github.com/RyanCraighead/sol-cesto-modkit" target="_blank" rel="noopener" aria-label="View Sol Cesto ModKit on GitHub">
+                    <span class="project-number">02</span>
+                    <span class="project-meta">Game tooling<br>C# + JavaScript</span>
+                    <span class="project-main">
+                        <strong>Sol Cesto ModKit</strong>
+                        <span class="project-description">A C# installer and JavaScript mod framework with runtime inspection, patch APIs, mappings, configuration, and an agent command queue.</span>
+                    </span>
+                    <span class="project-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a class="project-row reveal" href="https://github.com/RyanCraighead/ntfy-mcp-server" target="_blank" rel="noopener" aria-label="View ntfy MCP Server on GitHub">
+                    <span class="project-number">03</span>
+                    <span class="project-meta">Agent tooling<br>Python / MCP</span>
+                    <span class="project-main">
+                        <strong>ntfy MCP Server</strong>
+                        <span class="project-description">A dependency-free MCP server that lets local agents send useful phone notifications through ntfy or a self-hosted endpoint.</span>
+                    </span>
+                    <span class="project-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a class="project-row reveal" href="https://github.com/RyanCraighead/aap" target="_blank" rel="noopener" aria-label="View the AAP protocol experiment on GitHub">
+                    <span class="project-number">04</span>
+                    <span class="project-meta">Protocol experiment<br>Python + Web</span>
+                    <span class="project-main">
+                        <strong>AAP</strong>
+                        <span class="project-description">An experiment in agent-to-agent software: discovery, permission-gated actions, shared memory, orchestration, and a web interface.</span>
+                    </span>
+                    <span class="project-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="work-footer reveal">
+                <p>That’s the short list.</p>
+                <a class="line-link" href="https://github.com/RyanCraighead?tab=repositories" target="_blank" rel="noopener">Browse every public repository <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <section class="approach-section" id="approach" aria-labelledby="approachTitle">
+            <div class="approach-head reveal">
+                <p class="section-label section-label-light"><span>02</span> Working method</p>
+                <h2 id="approachTitle">Small tools.<br><em>Clear job.</em><br>Solid exit.</h2>
+            </div>
+
+            <ol class="principle-list">
+                <li class="reveal">
+                    <span>01</span>
+                    <div>
+                        <h3>Start at the seam</h3>
+                        <p>The useful idea is often between two tools: a missing protocol, a local bridge, a repeatable handoff.</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span>02</span>
+                    <div>
+                        <h3>Keep control local</h3>
+                        <p>Prefer inspectable parts, safe defaults, explicit permissions, and a clean way back out.</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span>03</span>
+                    <div>
+                        <h3>Ship the whole path</h3>
+                        <p>The launcher, setup, tests, docs, and boring edge cases are part of the product—not follow-up work.</p>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="toolbelt" aria-label="Languages and tools">
+                <div class="toolbelt-track">
+                    <span>JavaScript</span><i>✦</i><span>PowerShell</span><i>✦</i><span>C#</span><i>✦</i><span>Python</span><i>✦</i><span>HTML / CSS</span><i>✦</i>
+                    <span aria-hidden="true">JavaScript</span><i aria-hidden="true">✦</i><span aria-hidden="true">PowerShell</span><i aria-hidden="true">✦</i><span aria-hidden="true">C#</span><i aria-hidden="true">✦</i><span aria-hidden="true">Python</span><i aria-hidden="true">✦</i><span aria-hidden="true">HTML / CSS</span><i aria-hidden="true">✦</i>
                 </div>
+            </div>
+        </section>
+
+        <section class="about-section" id="about" aria-labelledby="aboutTitle">
+            <div class="about-stamp reveal" aria-hidden="true">
+                <img src="assets/puffin.png" width="460" height="460" alt="">
+                <span>RC / Toronto</span>
+            </div>
+
+            <div class="about-copy reveal">
+                <p class="section-label"><span>03</span> About</p>
+                <h2 id="aboutTitle">I <span aria-hidden="true">♥</span><span class="sr-only">love</span> making things.</h2>
+                <p>Most projects start with an annoyance: a workflow that should be shorter, a tool that should talk to another tool, or a game that could be easier to inspect. I build the missing layer.</p>
+
+                <dl class="about-facts">
+                    <div><dt>Based</dt><dd>Toronto</dd></div>
+                    <div><dt>Primary lanes</dt><dd>Agents · automation · game tools</dd></div>
+                    <div><dt>Public workshop</dt><dd>github.com/RyanCraighead</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+            <p class="section-label section-label-light reveal"><span>04</span> Keep looking</p>
+            <div class="contact-main reveal">
+                <h2 id="contactTitle">There’s more in<br><em>the workshop.</em></h2>
+                <a class="contact-link" href="https://github.com/RyanCraighead" target="_blank" rel="noopener">
+                    Open GitHub
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+            <div class="contact-footer">
+                <span>Ryan Craighead</span>
+                <span>Software builder · Toronto</span>
+                <span>© <span id="year">2026</span></span>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="footer-inner">
-            <span>Ryan Craighead</span>
-            <span>Software, automation, agent tooling, and web systems.</span>
-        </div>
-    </footer>
-
-    <script>
-        const progress = document.getElementById("progress");
-        const menuButton = document.getElementById("menuButton");
-        const navLinks = document.getElementById("navLinks");
-        const revealItems = document.querySelectorAll(".reveal");
-
-        function updateProgress() {
-            const scrollTop = window.scrollY;
-            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-            const percent = maxScroll <= 0 ? 0 : (scrollTop / maxScroll) * 100;
-            progress.style.width = percent + "%";
-        }
-
-        menuButton.addEventListener("click", () => {
-            const isOpen = navLinks.classList.toggle("open");
-            menuButton.setAttribute("aria-expanded", String(isOpen));
-        });
-
-        navLinks.addEventListener("click", (event) => {
-            if (event.target.matches("a")) {
-                navLinks.classList.remove("open");
-                menuButton.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.14 });
-
-        revealItems.forEach((item) => observer.observe(item));
-        updateProgress();
-        window.addEventListener("scroll", updateProgress, { passive: true });
-    </script>
+    <script src="assets/site.js"></script>
 </body>
 </html>
