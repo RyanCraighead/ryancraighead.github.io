@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ryan Craighead — Software Builder</title>
-    <meta name="description" content="Ryan Craighead builds practical software for the gaps between tools: agent infrastructure, Windows utilities, automation, and game tooling.">
+    <meta name="description" content="Ryan Craighead builds practical software for the gaps between tools: agent infrastructure, Windows utilities, automation, and playable Reddit games.">
     <meta name="author" content="Ryan Craighead">
     <meta name="theme-color" content="#f2efe6">
     <link rel="canonical" href="https://ryancraighead.github.io/">
@@ -47,6 +47,7 @@
 
         <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
             <a href="#work">Work</a>
+            <a href="#arcade">Arcade</a>
             <a href="#approach">Approach</a>
             <a href="#about">About</a>
             <a class="nav-out" href="https://github.com/RyanCraighead" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -148,9 +149,100 @@
             </div>
         </section>
 
+        <section class="arcade-section" id="arcade" aria-labelledby="arcadeTitle">
+            <div class="section-intro reveal">
+                <p class="section-label"><span>02</span> Reddit arcade</p>
+                <div>
+                    <h2 id="arcadeTitle">Playable work,<br><em>right in the page.</em></h2>
+                    <p>Two Reddit-native experiments, rebuilt here as self-contained demos. Make a tiny world in PixelSandbox, switch dimensions in Voxelary, or jump to the live communities on Reddit.</p>
+                </div>
+            </div>
+
+            <article class="arcade-feature arcade-feature-primary reveal" aria-labelledby="pixelsandboxTitle">
+                <div class="arcade-copy">
+                    <div class="arcade-index" aria-hidden="true">
+                        <span>01</span>
+                        <span>Primary exhibit</span>
+                    </div>
+                    <p class="arcade-eyebrow">Rust / WebAssembly / WebGL</p>
+                    <h3 id="pixelsandboxTitle">Pixel<span>Sandbox</span></h3>
+                    <p class="arcade-summary">A tactile falling-sand playground. Paint with sand, water, fire, lava, gas, and plants; then watch the materials settle, flow, grow, and react.</p>
+                    <ul class="arcade-notes" aria-label="PixelSandbox features">
+                        <li>Real-time material simulation</li>
+                        <li>Undo, speed controls, and local saves</li>
+                        <li>Runs locally in your browser</li>
+                    </ul>
+                    <div class="arcade-links">
+                        <a class="button button-dark" href="https://www.reddit.com/r/PixelSandbox/comments/1oh9rns/pixel_sandbox/" target="_blank" rel="noopener">Play on Reddit <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                        <a class="line-link" href="https://www.reddit.com/r/PixelSandbox/" target="_blank" rel="noopener">Visit r/PixelSandbox <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                </div>
+
+                <div class="arcade-player" data-arcade-player>
+                    <div class="arcade-player-bar">
+                        <span><i aria-hidden="true"></i> Browser build</span>
+                        <span class="arcade-player-status" data-player-status role="status" aria-live="polite" aria-atomic="true">Ready when you are</span>
+                    </div>
+                    <div class="arcade-viewport">
+                        <img class="arcade-poster" src="assets/reddit/pixelsandbox-preview.png" width="1180" height="800" loading="lazy" decoding="async" alt="PixelSandbox falling-sand simulation with a pile of golden sand">
+                        <iframe data-game-frame data-src="games/pixelsandbox/index.html" title="Play PixelSandbox — falling-sand simulation" allow="fullscreen; gamepad" hidden></iframe>
+                        <div class="arcade-launch-panel">
+                            <p><span aria-hidden="true">●</span> Interactive demo</p>
+                            <button class="arcade-launch" type="button" data-game-launch>Play PixelSandbox here <span aria-hidden="true">→</span></button>
+                            <small>No sign-in. Progress is stored on this device.</small>
+                        </div>
+                    </div>
+                    <div class="arcade-player-footer">
+                        <span>01 / PIXELSANDBOX</span>
+                        <button type="button" data-game-fullscreen disabled>Enter fullscreen <span aria-hidden="true">↗</span></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="arcade-feature arcade-feature-secondary reveal" aria-labelledby="voxelaryTitle">
+                <div class="arcade-copy">
+                    <div class="arcade-index" aria-hidden="true">
+                        <span>02</span>
+                        <span>Companion exhibit</span>
+                    </div>
+                    <p class="arcade-eyebrow">React / Three.js / WebGL</p>
+                    <h3 id="voxelaryTitle">Voxelary</h3>
+                    <p class="arcade-summary">A compact 3D voxel studio for building, coloring, saving, and animating block creations directly in the browser.</p>
+                    <div class="arcade-links">
+                        <a class="button button-light" href="https://www.reddit.com/r/Voxelary/comments/1q824x4/voxelary/" target="_blank" rel="noopener">Play on Reddit <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                        <a class="line-link" href="https://www.reddit.com/r/Voxelary/" target="_blank" rel="noopener">Visit r/Voxelary <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                </div>
+
+                <div class="arcade-player" data-arcade-player>
+                    <div class="arcade-player-bar">
+                        <span><i aria-hidden="true"></i> Browser build</span>
+                        <span class="arcade-player-status" data-player-status role="status" aria-live="polite" aria-atomic="true">Ready when you are</span>
+                    </div>
+                    <div class="arcade-viewport">
+                        <img class="arcade-poster" src="assets/reddit/voxelary-preview.png" width="1180" height="800" loading="lazy" decoding="async" alt="Voxelary 3D builder with an isometric construction grid and block tools">
+                        <iframe data-game-frame data-src="games/voxelary/index.html" title="Play Voxelary — 3D block builder" allow="fullscreen; gamepad" hidden></iframe>
+                        <div class="arcade-launch-panel">
+                            <p><span aria-hidden="true">●</span> Interactive demo</p>
+                            <button class="arcade-launch" type="button" data-game-launch>Play Voxelary here <span aria-hidden="true">→</span></button>
+                            <small>Builds can be saved in this browser.</small>
+                        </div>
+                    </div>
+                    <div class="arcade-player-footer">
+                        <span>02 / VOXELARY</span>
+                        <button type="button" data-game-fullscreen disabled>Enter fullscreen <span aria-hidden="true">↗</span></button>
+                    </div>
+                </div>
+            </article>
+
+            <noscript>
+                <p class="arcade-noscript">JavaScript is required for the embedded demos. You can still <a href="games/pixelsandbox/index.html">open PixelSandbox</a>, <a href="games/voxelary/index.html">open Voxelary</a>, or use the Reddit links above.</p>
+            </noscript>
+        </section>
+
         <section class="approach-section" id="approach" aria-labelledby="approachTitle">
             <div class="approach-head reveal">
-                <p class="section-label section-label-light"><span>02</span> Working method</p>
+                <p class="section-label section-label-light"><span>03</span> Working method</p>
                 <h2 id="approachTitle">Small tools.<br><em>Clear job.</em><br>Solid exit.</h2>
             </div>
 
@@ -193,7 +285,7 @@
             </div>
 
             <div class="about-copy reveal">
-                <p class="section-label"><span>03</span> About</p>
+                <p class="section-label"><span>04</span> About</p>
                 <h2 id="aboutTitle">I <span aria-hidden="true">♥</span><span class="sr-only">love</span> making things.</h2>
                 <p>Most projects start with an annoyance: a workflow that should be shorter, a tool that should talk to another tool, or a game that could be easier to inspect. I build the missing layer.</p>
 
@@ -206,7 +298,7 @@
         </section>
 
         <section class="contact-section" id="contact" aria-labelledby="contactTitle">
-            <p class="section-label section-label-light reveal"><span>04</span> Keep looking</p>
+            <p class="section-label section-label-light reveal"><span>05</span> Keep looking</p>
             <div class="contact-main reveal">
                 <h2 id="contactTitle">There’s more in<br><em>the workshop.</em></h2>
                 <a class="contact-link" href="https://github.com/RyanCraighead" target="_blank" rel="noopener">
