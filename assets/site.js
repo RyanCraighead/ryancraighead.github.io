@@ -86,12 +86,15 @@
     }
 
     const arcadePlayers = [...document.querySelectorAll("[data-arcade-player]")];
+    const getFullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
 
     arcadePlayers.forEach((player) => {
         const launchButton = player.querySelector("[data-game-launch]");
         const fullscreenButton = player.querySelector("[data-game-fullscreen]");
         const frame = player.querySelector("[data-game-frame]");
         const status = player.querySelector("[data-player-status]");
+        const requestPlayerFullscreen = player.requestFullscreen?.bind(player) || player.webkitRequestFullscreen?.bind(player);
+        const exitPlayerFullscreen = document.exitFullscreen?.bind(document) || document.webkitExitFullscreen?.bind(document);
 
         if (!launchButton || !fullscreenButton || !frame || !status) return;
 
@@ -101,12 +104,24 @@
             status.textContent = message;
         };
 
+        const setExpandedFallback = (expanded) => {
+            arcadePlayers.forEach((candidate) => {
+                candidate.classList.remove("is-expanded");
+                candidate.closest(".arcade-feature")?.classList.remove("has-expanded-player");
+            });
+            player.classList.toggle("is-expanded", expanded);
+            player.closest(".arcade-feature")?.classList.toggle("has-expanded-player", expanded);
+            document.body.classList.toggle("arcade-expanded", expanded);
+            syncFullscreenButtons();
+            if (expanded) frame.focus();
+        };
+
         const markReady = () => {
             if (!player.classList.contains("is-loading")) return;
             window.clearTimeout(readyTimer);
             player.classList.remove("is-loading");
             player.classList.add("is-playing");
-            fullscreenButton.disabled = !document.fullscreenEnabled;
+            fullscreenButton.disabled = false;
             setStatus("Live / playing here");
             frame.focus();
         };
@@ -144,31 +159,54 @@
 
         fullscreenButton.setAttribute("aria-pressed", "false");
         fullscreenButton.addEventListener("click", async () => {
-            if (!document.fullscreenEnabled) {
-                setStatus("Fullscreen isn’t available here");
+            if (player.classList.contains("is-expanded")) {
+                setExpandedFallback(false);
+                return;
+            }
+
+            if (!requestPlayerFullscreen) {
+                setExpandedFallback(true);
                 return;
             }
 
             try {
-                if (document.fullscreenElement === player) {
-                    await document.exitFullscreen();
+                if (getFullscreenElement() === player) {
+                    if (!exitPlayerFullscreen) throw new Error("Fullscreen exit is unavailable");
+                    await exitPlayerFullscreen();
                 } else {
-                    await player.requestFullscreen();
+                    await requestPlayerFullscreen();
+                    if (getFullscreenElement() !== player) setExpandedFallback(true);
                 }
             } catch (error) {
-                setStatus("Fullscreen was blocked by the browser");
+                if (getFullscreenElement() !== player) {
+                    setExpandedFallback(true);
+                } else {
+                    setStatus("Fullscreen was blocked by the browser");
+                }
             }
         });
     });
 
-    document.addEventListener("fullscreenchange", () => {
+    const syncFullscreenButtons = () => {
         arcadePlayers.forEach((player) => {
             const button = player.querySelector("[data-game-fullscreen]");
             if (!button) return;
-            const isFullscreen = document.fullscreenElement === player;
+            const isFullscreen = getFullscreenElement() === player || player.classList.contains("is-expanded");
             button.setAttribute("aria-pressed", String(isFullscreen));
             button.firstChild.textContent = isFullscreen ? "Exit fullscreen " : "Enter fullscreen ";
         });
+    };
+
+    document.addEventListener("fullscreenchange", syncFullscreenButtons);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenButtons);
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        arcadePlayers.forEach((player) => {
+            player.classList.remove("is-expanded");
+            player.closest(".arcade-feature")?.classList.remove("has-expanded-player");
+        });
+        document.body.classList.remove("arcade-expanded");
+        syncFullscreenButtons();
     });
 
     document.getElementById("year").textContent = String(new Date().getFullYear());
