@@ -434,9 +434,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transition: transform 280ms var(--ease);
 }
 
-.project-row:hover, .project-row:focus-visible { color: var(--paper); padding-inline: 16px; }
-.project-row:hover::before, .project-row:focus-visible::before { transform: scaleY(1); }
-.project-row:focus-visible { outline-offset: 10px; }
+a.project-row:hover, a.project-row:focus-visible { color: var(--paper); padding-inline: 16px; }
+a.project-row:hover::before, a.project-row:focus-visible::before { transform: scaleY(1); }
+a.project-row:focus-visible { outline-offset: 10px; }
+
+.project-row-static { grid-template-columns: 60px minmax(145px, .42fr) minmax(0, 1fr); }
 
 .project-number {
     color: var(--pink);
@@ -455,7 +457,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transition: color 240ms var(--ease);
 }
 
-.project-row:hover .project-meta, .project-row:focus-visible .project-meta { color: #bcb8ae; }
+a.project-row:hover .project-meta, a.project-row:focus-visible .project-meta { color: #bcb8ae; }
 
 .project-main { display: grid; grid-template-columns: minmax(220px, .85fr) minmax(260px, .72fr); gap: 32px; align-items: start; }
 
@@ -469,7 +471,57 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .project-description { max-width: 480px; color: var(--muted); font-size: .98rem; transition: color 240ms var(--ease); }
-.project-row:hover .project-description, .project-row:focus-visible .project-description { color: #d8d4ca; }
+a.project-row:hover .project-description, a.project-row:focus-visible .project-description { color: #d8d4ca; }
+
+.project-predecessor,
+.project-release-state {
+    display: block;
+    margin-top: 16px;
+    font-size: .76rem;
+    line-height: 1.55;
+}
+
+.project-predecessor { color: var(--ink); }
+.project-predecessor a { font-weight: 850; text-underline-offset: 3px; }
+.project-predecessor a:hover, .project-predecessor a:focus-visible { color: var(--pink-deep); }
+
+.project-release-state {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: .64rem;
+    font-weight: 850;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.project-capabilities {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding-top: 19px;
+    border-top: 1px solid rgba(18,18,16,.24);
+    color: var(--ink);
+    font-size: .67rem;
+    font-weight: 900;
+    letter-spacing: .065em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.project-capabilities > span {
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.project-capabilities > span::before {
+    width: 5px;
+    height: 5px;
+    background: var(--pink);
+    content: "";
+    flex: 0 0 auto;
+}
 
 .project-flag {
     grid-column: 1 / -1;
@@ -493,7 +545,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transition: transform 240ms var(--ease), color 240ms var(--ease);
 }
 
-.project-row:hover .project-arrow, .project-row:focus-visible .project-arrow { color: var(--pink); transform: translate(5px, -5px); }
+a.project-row:hover .project-arrow, a.project-row:focus-visible .project-arrow { color: var(--pink); transform: translate(5px, -5px); }
 
 .work-footer {
     margin-top: 34px;
@@ -1138,6 +1190,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .section-intro > div > p { margin-top: 23px; font-size: .98rem; }
 
     .project-row { grid-template-columns: 42px minmax(0, 1fr) 28px; gap: 12px; padding: 28px 0 32px; }
+    .project-row-static { grid-template-columns: 42px minmax(0, 1fr); }
     .project-number { grid-column: 1; }
     .project-meta { grid-column: 2; }
     .project-main { grid-column: 1 / -1; margin-top: 20px; }
@@ -1145,7 +1198,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .project-main strong, .project-featured .project-main strong { font-size: clamp(2.45rem, 12vw, 4rem); }
     .project-featured .project-main strong br { display: none; }
     .project-description { font-size: .94rem; }
-    .project-row:hover, .project-row:focus-visible { padding-inline: 9px; }
+    a.project-row:hover, a.project-row:focus-visible { padding-inline: 9px; }
     .project-row::before { inset-inline: calc(-1 * var(--gutter)); }
     .work-footer { align-items: flex-start; flex-direction: column; }
 

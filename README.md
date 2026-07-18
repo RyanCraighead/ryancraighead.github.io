@@ -2,7 +2,7 @@
 
 Source for [ryancraighead.github.io](https://ryancraighead.github.io/).
 
-The site is a dependency-free, responsive portfolio built with semantic HTML, CSS, and a small amount of progressive-enhancement JavaScript. It features selected public projects, Ryan's working approach, and direct GitHub navigation.
+The site is a dependency-free, responsive portfolio built with semantic HTML, CSS, and a small amount of progressive-enhancement JavaScript. It features selected builds and public projects, Ryan's working approach, and direct GitHub navigation.
 
 ## Local preview
 

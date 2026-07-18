@@ -3,33 +3,54 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Ryan Craighead — Software Builder</title>
-    <meta name="description" content="Ryan Craighead builds practical software for the gaps between tools: agent infrastructure, Windows utilities, automation, and playable Reddit games.">
+    <title>Ryan Craighead — Codex Patch Studio &amp; Software Builder</title>
+    <meta name="description" content="Ryan Craighead builds Codex Patch Studio, a version-aware, source-only Windows patcher, plus agent tooling, utilities, automations, and playable Reddit games.">
     <meta name="author" content="Ryan Craighead">
     <meta name="theme-color" content="#f2efe6">
     <link rel="canonical" href="https://ryancraighead.github.io/">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23121210'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f064bc' font-family='Arial,sans-serif' font-size='22' font-weight='900'%3ERC%3C/text%3E%3C/svg%3E">
 
-    <meta property="og:title" content="Ryan Craighead — Software Builder">
-    <meta property="og:description" content="Practical software for the gaps between tools.">
+    <meta property="og:title" content="Ryan Craighead — Codex Patch Studio &amp; Software Builder">
+    <meta property="og:description" content="Codex Patch Studio leads Ryan Craighead’s portfolio: version-aware, source-only Codex patching that leaves the stock Windows installation untouched.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ryancraighead.github.io/">
     <meta property="og:image" content="https://ryancraighead.github.io/assets/puffin.png">
+    <meta property="og:image:alt" content="Illustrated puffin profile mark for Ryan Craighead">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ryan Craighead — Codex Patch Studio &amp; Software Builder">
+    <meta name="twitter:description" content="Version-aware, source-only Codex patching plus practical developer tools, automations, and playable web projects.">
+    <meta name="twitter:image" content="https://ryancraighead.github.io/assets/puffin.png">
 
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "Person",
-            "name": "Ryan Craighead",
-            "url": "https://ryancraighead.github.io/",
-            "sameAs": ["https://github.com/RyanCraighead"],
-            "jobTitle": "Software Builder",
-            "knowsAbout": ["Agent tooling", "Automation", "Windows utilities", "Game tooling", "Web development"]
+            "@graph": [
+                {
+                    "@type": "Person",
+                    "@id": "https://ryancraighead.github.io/#ryan-craighead",
+                    "name": "Ryan Craighead",
+                    "url": "https://ryancraighead.github.io/",
+                    "sameAs": ["https://github.com/RyanCraighead"],
+                    "jobTitle": "Software Builder",
+                    "knowsAbout": ["Developer tooling", "Version-aware patch systems", "Agent tooling", "Automation", "Windows utilities", "Game tooling", "Web development"],
+                    "subjectOf": { "@id": "https://ryancraighead.github.io/#codex-patch-studio" }
+                },
+                {
+                    "@type": "SoftwareApplication",
+                    "@id": "https://ryancraighead.github.io/#codex-patch-studio",
+                    "name": "Codex Patch Studio",
+                    "url": "https://ryancraighead.github.io/#codex-patch-studio",
+                    "description": "A version-aware, source-only Windows patcher that creates a separate verified Codex clone without modifying the stock installation.",
+                    "applicationCategory": "DeveloperApplication",
+                    "operatingSystem": "Windows 11",
+                    "creator": { "@id": "https://ryancraighead.github.io/#ryan-craighead" },
+                    "keywords": "Codex patching, provider model picker, prompt tools, personas, imports, patch controls, chat history"
+                }
+            ]
         }
     </script>
 
-    <link rel="stylesheet" href="assets/styles.css?v=20260713-mobile-4">
+    <link rel="stylesheet" href="assets/styles.css?v=20260718-patch-studio-1">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to the work</a>
@@ -70,7 +91,7 @@
 
                 <div class="hero-copy reveal">
                     <p class="hero-thesis">I make software for the gaps between tools.</p>
-                    <p class="hero-lede">Agent infrastructure, Windows utilities, automations, and game tooling—built to make awkward workflows direct and repeatable.</p>
+                    <p class="hero-lede">Version-aware developer tools, Windows utilities, automations, and game systems—built to make awkward workflows direct and repeatable.</p>
                     <div class="hero-actions">
                         <a class="button button-dark" href="#work">See selected work <span aria-hidden="true">↓</span></a>
                         <a class="text-link" href="https://github.com/RyanCraighead" target="_blank" rel="noopener">@RyanCraighead <span aria-hidden="true">↗</span></a>
@@ -96,21 +117,32 @@
                 <p class="section-label"><span>01</span> Build index</p>
                 <div>
                     <h2 id="workTitle">Useful software,<br><em>rough edges filed down.</em></h2>
-                    <p>Four public projects that show how I work: find the missing layer, make it dependable, and keep the path through it clear.</p>
+                    <p>A flagship developer-tool release preview and three public projects: find the missing layer, make it dependable, and keep the path through it clear.</p>
                 </div>
             </div>
 
             <div class="project-list">
-                <a class="project-row project-featured reveal" href="https://github.com/RyanCraighead/codex-all-chats-shim" target="_blank" rel="noopener" aria-label="View Codex All Chats Shim on GitHub">
+                <article class="project-row project-row-static project-featured reveal" id="codex-patch-studio" aria-labelledby="patchStudioTitle">
                     <span class="project-number">01</span>
-                    <span class="project-meta">Interoperability<br>JavaScript + PowerShell</span>
+                    <span class="project-meta">Developer tooling<br>JavaScript + PowerShell</span>
                     <span class="project-main">
-                        <span class="project-flag">Flagship / 2026</span>
-                        <strong>Codex All<br>Chats Shim</strong>
-                        <span class="project-description">A fail-closed local WebSocket proxy that restores the complete task catalog in the installed Codex desktop app—without modifying signed files.</span>
+                        <span class="project-flag">Flagship / 2026 · Release preview</span>
+                        <strong id="patchStudioTitle">Codex Patch<br> Studio</strong>
+                        <span class="project-description">
+                            A version-aware, source-only patching studio for Codex on Windows. It fingerprints the installed version, builds and verifies a separate clone, and leaves the stock installation untouched.
+                            <span class="project-predecessor"><a href="https://github.com/RyanCraighead/codex-all-chats-shim" target="_blank" rel="noopener">Codex All Chats Shim <span aria-hidden="true">↗</span></a> is the public predecessor to Patch Studio’s history layer.</span>
+                            <span class="project-release-state">Public Patch Studio repository link pending verification.</span>
+                        </span>
+                        <span class="project-capabilities" role="list" aria-label="Verified Patch Studio release features">
+                            <span role="listitem">Providers + model picker</span>
+                            <span role="listitem">Prompt Tools</span>
+                            <span role="listitem">Personas</span>
+                            <span role="listitem">Imports</span>
+                            <span role="listitem">Patcher</span>
+                            <span role="listitem">All-chats history</span>
+                        </span>
                     </span>
-                    <span class="project-arrow" aria-hidden="true">↗</span>
-                </a>
+                </article>
 
                 <a class="project-row reveal" href="https://github.com/RyanCraighead/sol-cesto-modkit" target="_blank" rel="noopener" aria-label="View Sol Cesto ModKit on GitHub">
                     <span class="project-number">02</span>
@@ -291,7 +323,7 @@
 
                 <dl class="about-facts">
                     <div><dt>Based</dt><dd>Toronto</dd></div>
-                    <div><dt>Primary lanes</dt><dd>Agents · automation · game tools</dd></div>
+                    <div><dt>Primary lanes</dt><dd>Developer tools · agents · game systems</dd></div>
                     <div><dt>Public workshop</dt><dd>github.com/RyanCraighead</dd></div>
                 </dl>
             </div>
